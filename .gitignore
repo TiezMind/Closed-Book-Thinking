@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+envs/train/.venv/
+models/
+data/raw/
+data/samples/
+data/llm_cache/
+outputs/
+*.env
+.DS_Store

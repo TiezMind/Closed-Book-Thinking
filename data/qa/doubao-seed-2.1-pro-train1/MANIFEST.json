@@ -1,0 +1,184 @@
+{
+ "version": "doubao-seed-2.1-pro-train1",
+ "frozen_at": "2026-09-26T14:21:10+00:00",
+ "roles": {
+  "synthetic_qa": {
+   "backend": "doubao-seed-2.1-pro",
+   "endpoint": "doubao-seed-2-1-pro-260628",
+   "reported_models": {
+    "doubao-seed-2-1-pro-260628": 3072
+   },
+   "prompt_sha256": "3b2cdb38fe25e3bf20397811e8e1ecaaee8dbc0e029c130424a89501f0067be7"
+  },
+  "rubric": {
+   "backend": "doubao-seed-2.1-pro",
+   "endpoint": "doubao-seed-2-1-pro-260628",
+   "reported_models": {
+    "doubao-seed-2-1-pro-260628": 3072
+   },
+   "prompt_sha256": "fa3e3571660247d8d1f6a86b90403f1245e849808abfaf539f262827fe5cbe9b"
+  }
+ },
+ "files": {
+  "synthetic/train__arxiv.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "9640efcde3d2291695f2fec439af469895920e350eb023255c1f152018d79848"
+  },
+  "synthetic/train__courts.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "81cb242ad2fa561ccd9b264a0dfcd7707908e8f2aabb9ddde971cc6612011a62"
+  },
+  "synthetic/train__govreport.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "693dcd382a102761ae014610dcaeabf5ade73c6fc984a16915bf9ed0bfc884f4"
+  },
+  "synthetic/train__multidoc-arxiv.jsonl": {
+   "records": 192,
+   "valid": 192,
+   "sha256": "c67a0387c281266f7223e4f713ad356e828593d15893ee43524f8a11454f45d2"
+  },
+  "synthetic/train__multidoc-courts.jsonl": {
+   "records": 192,
+   "valid": 192,
+   "sha256": "efad0305e910f7fa7169dc1c8c1bce723bb6109a8dbaf76d733a7f328e49e561"
+  },
+  "synthetic/train__multidoc-govreport.jsonl": {
+   "records": 192,
+   "valid": 192,
+   "sha256": "8d99f30a0c85265c87642c705c5795edb9da99dd160f531d1b277d01096b7b0d"
+  },
+  "synthetic/train__multidoc-wikipedia.jsonl": {
+   "records": 262,
+   "valid": 262,
+   "sha256": "6520eab4a27cb1f000e54f2e3d23ad55e6e75605f5c86635e0b2df8a8f85aa37"
+  },
+  "synthetic/train__pg19.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "1b959ab5534487e96d05b5721ded261ac46dce8514775a77a52ac9c369665156"
+  },
+  "synthetic/train__sec10k.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "b4b4ab9427db193a297ec35489106ab6e20cf704e34065010eb3851f6d94ae60"
+  },
+  "synthetic/train__wikipedia.jsonl": {
+   "records": 314,
+   "valid": 314,
+   "sha256": "3c7f5341c0f716c24fbfed494781ebea08d266898fe8d2e9bc3599349434e1bc"
+  },
+  "rubrics/train__arxiv.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "c954ae39db9cb44a1362947b00c7790efccce9badceedd8394e577d3155b868f"
+  },
+  "rubrics/train__courts.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "b995091ce64de452d3702f296b847f3154a112f863cf48d026bff3c009c3b0a6"
+  },
+  "rubrics/train__govreport.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "acf526d943b9f176ed1061f3ea6d91c828391411f997312e951129c7276a7ee9"
+  },
+  "rubrics/train__multidoc-arxiv.jsonl": {
+   "records": 192,
+   "valid": 192,
+   "sha256": "4eab241472512e1ed65c8e43aad618e8607e34520c6596dc514053815c981c27"
+  },
+  "rubrics/train__multidoc-courts.jsonl": {
+   "records": 192,
+   "valid": 192,
+   "sha256": "03eecd75e3b1a291f69a40236f87fea0d87022ce5be84092e3caa2cc07289cd1"
+  },
+  "rubrics/train__multidoc-govreport.jsonl": {
+   "records": 192,
+   "valid": 192,
+   "sha256": "5ba03e1972a347549ba4c7ef637ad556a53dcef3b3b963cb28837a4a4c6c8be3"
+  },
+  "rubrics/train__multidoc-wikipedia.jsonl": {
+   "records": 262,
+   "valid": 262,
+   "sha256": "c602c84a03890c9b067a46367be51857f10bf137c2c50becd8f5c67429af0a89"
+  },
+  "rubrics/train__pg19.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "81f475a8b025292bc4c083eafbcdb7ae1ef568209f75cdc95c1863aa2273b1e1"
+  },
+  "rubrics/train__sec10k.jsonl": {
+   "records": 384,
+   "valid": 384,
+   "sha256": "2f46a6b6ddc269eb25a4856c734bd707c3a953b421033b244271fbe7c62e66b8"
+  },
+  "rubrics/train__wikipedia.jsonl": {
+   "records": 314,
+   "valid": 314,
+   "sha256": "90ac04106b0ba5493aea5c48978ddde501a5b5a5bb32ddc1ff6917de18088b84"
+  },
+  "documents/train__arxiv.jsonl": {
+   "records": 192,
+   "sha256": "0346ea40448b908cf5b6a4a0a360f6e008d1655d0750841a287ccf126e7ed767"
+  },
+  "documents/train__courts.jsonl": {
+   "records": 192,
+   "sha256": "f76f9cc5f3444e5505ce77578aac4a72efa50302c9020e028d90809a0ab29af7"
+  },
+  "documents/train__govreport.jsonl": {
+   "records": 192,
+   "sha256": "169be337af214855f288c0425a825272d9988c2b1cdc9d9ea2d692f222eee77d"
+  },
+  "documents/train__multidoc-arxiv.jsonl": {
+   "records": 96,
+   "sha256": "6b2c562aef3582cfa2437656c56ec9d0268bf8af5feb10677f0e0078864d90be"
+  },
+  "documents/train__multidoc-courts.jsonl": {
+   "records": 96,
+   "sha256": "ca9eb3a6722f7eeed96e2ad695bea4858e2f55600022b2bb9178648e35f6b7f5"
+  },
+  "documents/train__multidoc-govreport.jsonl": {
+   "records": 96,
+   "sha256": "7f52611236981a0f26383305bf6244013f95b85fa425e13444c42d0d24dd2246"
+  },
+  "documents/train__multidoc-wikipedia.jsonl": {
+   "records": 131,
+   "sha256": "85209535114db22920efa3cdcc464b33b1616eb981706ede5dcb6a405a0ebef0"
+  },
+  "documents/train__pg19.jsonl": {
+   "records": 192,
+   "sha256": "8d1eeeb6c447a77fb11f61dc3d684efb4ca6f3a1884eec317b47d2387ce00a23"
+  },
+  "documents/train__ruler-niah_multikey.jsonl": {
+   "records": 200,
+   "sha256": "1973de64cad43b2af0669ebaa27148727ad58022f39dad74a60edf4d7adc9b59"
+  },
+  "documents/train__ruler-niah_multiquery.jsonl": {
+   "records": 200,
+   "sha256": "6a5aba824ee080b3b497fe0e63a26842d96e07f1cd2309944195f6b0efd25434"
+  },
+  "documents/train__ruler-niah_multivalue.jsonl": {
+   "records": 200,
+   "sha256": "e0e6a021637ba24537c87a49a7b290b856f978e083910712e0edad8b42b981e6"
+  },
+  "documents/train__ruler-niah_single.jsonl": {
+   "records": 250,
+   "sha256": "1ce2fd0203e865633ee1727fc9053838a884811875a43aaa743c86d0c8299da6"
+  },
+  "documents/train__ruler-variable_tracking.jsonl": {
+   "records": 150,
+   "sha256": "4f42d63ba3a9df70834090313fe3743a3db637d9ffecb0bcc161d831b37e757f"
+  },
+  "documents/train__sec10k.jsonl": {
+   "records": 192,
+   "sha256": "3d967061647df684cd0d57598a49ca198ad87c4813bc11becd168904ed35f714"
+  },
+  "documents/train__wikipedia.jsonl": {
+   "records": 157,
+   "sha256": "80c7e6a9f689fd5dcc06ad89395d6c6a8b29e6b90860ec388e80239c517804be"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+# Training environment (verl + the closedbook vLLM plugin), separate from the evaluation environment.
+# From the repository root:  uv sync --project envs/train   (venv: envs/train/.venv)
+# verl is pinned to the commit the training code was written against; torch and vLLM are the CUDA 12.9
+# builds the plugin is validated on.
+[project]
+name = "closedbook-train-env"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "closedbook",
+    "verl",
+    "vllm==0.29.0",
+    "torch==2.13.0",
+    "torchvision==0.28.0",
+    "torchaudio==2.11.0",
+    "transformers==5.12.1",
+    "flash-linear-attention==0.5.2",
+    "liger-kernel==0.8.2",
+    "accelerate==1.15.0",
+    "datasets==5.0.0",
+    "peft==0.19.1",
+    "ray[default]==2.55.1",
+    "tensordict==0.10.0",
+    "torchdata==0.11.0",
+    "pyzmq",
+    "msgspec",
+    "cachetools",
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+closedbook = { path = "../..", editable = true }
+verl = { git = "https://github.com/volcengine/verl.git", rev = "6093e007cc341973c9d9a6fb3867a85976c7c458" }
+vllm = { url = "https://wheels.vllm.ai/98dff2a81d747d1dba01a47f939f48c3526d4206/vllm-0.29.0%2Bcu129-cp38-abi3-manylinux_2_28_x86_64.whl" }
+torch = { index = "pytorch-cu129" }
+torchvision = { index = "pytorch-cu129" }
+torchaudio = { index = "pytorch-cu129" }
+
+[[tool.uv.index]]
+name = "pytorch-cu129"
+url = "https://download.pytorch.org/whl/cu129"
+explicit = true

@@ -1,0 +1,58 @@
+# OpenAI-compatible chat backends. Local entries are vLLM servers started with scripts/serve_llm.sh;
+# hosted entries read their key from the environment variable named in api_key_env. `roles` maps each
+# role to a backend; set DA_BACKENDS=<file> to use another file.
+backends:
+  # The evaluation judge of the paper: Qwen3.5-4B with thinking (model-card sampling), served locally:
+  #   scripts/serve_llm.sh models/Qwen3.5-4B qwen3.5-4b 8000
+  qwen3.5-4b-thinking:
+    base_url: http://127.0.0.1:8000/v1
+    model: qwen3.5-4b
+    params: {temperature: 1.0, top_p: 0.95, presence_penalty: 1.5, max_tokens: 32768}
+    extra_body: {top_k: 20, min_p: 0.0, chat_template_kwargs: {enable_thinking: true}}
+    concurrency: 64
+
+  # Generator of the frozen synthetic QA and rubrics (data/qa/doubao-seed-2.1-pro-*) on Volcengine Ark.
+  # Only needed to write new QA or rubrics; the released artifacts are reused as they are. Set `model`
+  # to your Ark model or endpoint id for Doubao-Seed-2.1-Pro.
+  doubao-seed-2.1-pro:
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    model: doubao-seed-2-1-pro-260628
+    api_key_env: ARK_API_KEY
+    params: {max_tokens: 32768}
+    concurrency: 64
+    retries: 40
+    cache: true
+
+  # The reward judge of RL and of teacher-trace selection: the same model with reasoning off (verdicts
+  # only, seconds per call), kept apart from the evaluation judge so that training does not optimize
+  # against the judge the paper reports. Any OpenAI-compatible model can be put in this role.
+  doubao-seed-2.1-pro-nothink:
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+    model: doubao-seed-2-1-pro-260628
+    api_key_env: ARK_API_KEY
+    params: {max_tokens: 1024}
+    extra_body: {thinking: {type: disabled}}
+    concurrency: 48
+    retries: 40
+    cache: true
+    timeout: 180
+
+  # Alternative generator (not used for the released artifacts). Requires GEMINI_API_KEY.
+  gemini-3-flash:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    model: gemini-3-flash-preview
+    api_key_env: GEMINI_API_KEY
+    params: {}
+    concurrency: 8
+    retries: 40
+    cache: true
+
+roles:
+  judge: qwen3.5-4b-thinking
+  reward_judge: doubao-seed-2.1-pro-nothink
+  rubric: doubao-seed-2.1-pro
+  synthetic_qa: doubao-seed-2.1-pro
+
+# Synthetic QA and rubrics live in data/qa/<qa_version>/; one version holds the output of one generator
+# and prompt set, so change the version whenever the rubric or synthetic_qa role changes.
+qa_version: doubao-seed-2.1-pro-v1

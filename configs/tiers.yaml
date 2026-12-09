@@ -1,0 +1,19 @@
+# Evaluation tiers of the research harness (closedbook.harness). A tier is a split plus, optionally, the
+# first `per_source` items of every source's list in that split (the lists are in seeded draw
+# order, so a prefix is a random subset). Tier runs of one policy share its split-level outputs:
+# running `fast` and then `dev-a` generates only the items `fast` did not cover.
+fast:
+  split: dev-a
+  per_source: 16
+dev-a:
+  split: dev-a
+dev-b:
+  split: dev-b
+test:
+  split: test
+smoke:
+  split: dev-a
+  per_source: 1
+demo:  # the README quick start: the first TEST question of every source (15 questions)
+  split: test
+  per_source: 1

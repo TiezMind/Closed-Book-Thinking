@@ -1,0 +1,3 @@
+# verl agent loops of the training line (actor_rollout_ref.rollout.agent.agent_loop_config_path).
+- name: da_agent
+  _target_: closedbook.train.verl_agent.DAAgentLoop

@@ -1,0 +1,75 @@
+# Tables of the paper on the TEST split (scripts/paper_table.py). Each table compares its rows with the
+# reference row on the same items. Trained models are the paper's checkpoints, prepared under models/
+# with scripts/prepare_checkpoint.py (README, "Training"). Qwen3.5-4B/9B use the "-eos" copies for the
+# tool policy (README, "Models").
+tables:
+  thinking-qwen3.6-27b:
+    reference: vanilla
+    rows:
+      vanilla: {model: Qwen3.6-27B, protocol: t2, arm: policies/vanilla_semi_think.py}
+      vanilla (no thinking): {model: Qwen3.6-27B, protocol: g1, arm: policies/vanilla_semi.py}
+      DA (tools): {model: Qwen3.6-27B, protocol: t2, arm: policies/da_v2_tools_think.py}
+      closed-book: {model: Qwen3.6-27B, protocol: t2, arm: "policies/notes_tool_think.py#start=1,v=2"}
+      vanilla + SFT: {model: Qwen3.6-27B-sft-vanilla-lr1e-6, protocol: t2, arm: policies/vanilla_semi_think.py}
+      closed-book + SFT: {model: Qwen3.6-27B-sft-notes-lr1e-6, protocol: t2, arm: "policies/notes_tool_think.py#start=1,v=2"}
+      vanilla + SFT + cost RL: {model: Qwen3.6-27B-rl-vanilla-s150, protocol: t2, arm: policies/vanilla_semi_think.py}
+      closed-book + SFT + cost RL: {model: Qwen3.6-27B-rl-notes-s150, protocol: t2, arm: "policies/notes_tool_think.py#start=1,v=2"}
+  thinking-gemma-4-31b:
+    reference: vanilla
+    rows:
+      vanilla: {model: gemma-4-31B-it, protocol: t2, arm: policies/vanilla_semi_think.py}
+      vanilla (no thinking): {model: gemma-4-31B-it, protocol: g1, arm: policies/vanilla_semi.py}
+      DA (tools): {model: gemma-4-31B-it, protocol: t2, arm: policies/da_v2_tools_think.py}
+      closed-book: {model: gemma-4-31B-it, protocol: t2, arm: "policies/notes_tool_think.py#start=1,v=2"}
+      vanilla + SFT: {model: gemma31b-think-vanilla-sft, protocol: t2, arm: policies/vanilla_semi_think.py}
+      closed-book + SFT: {model: gemma31b-think-notes-sft, protocol: t2, arm: "policies/notes_tool_think.py#start=1,v=2"}
+      vanilla + SFT + cost RL: {model: gemma31b-think-vanilla-rl-s150, protocol: t2, arm: policies/vanilla_semi_think.py}
+      closed-book + SFT + cost RL: {model: gemma31b-think-notes-rl-s150, protocol: t2, arm: "policies/notes_tool_think.py#start=1,v=2"}
+  nothink-qwen3.6-27b:
+    reference: vanilla
+    rows:
+      vanilla: {model: Qwen3.6-27B, protocol: g1, arm: policies/vanilla_semi.py}
+      DA (tags): {model: Qwen3.6-27B, protocol: g1, arm: policies/da_v2_semi.py}
+      closed-book (tags): {model: Qwen3.6-27B, protocol: g1, arm: policies/notes_tags.py}
+      DA (tools): {model: Qwen3.6-27B, protocol: g1, arm: policies/da_v2_tools_nothink.py}
+      closed-book: {model: Qwen3.6-27B, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+      vanilla + SFT: {model: Qwen3.6-27B-sft-vanilla-nothink-lr1e-6, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book + SFT: {model: Qwen3.6-27B-sft-notes-nothink-lr1e-6, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+      vanilla + SFT + cost RL: {model: Qwen3.6-27B-rl-vanilla-nothink-s150, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book + SFT + cost RL: {model: Qwen3.6-27B-rl-notes-nothink-s150, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+  nothink-gemma-4-31b:
+    reference: vanilla
+    rows:
+      vanilla: {model: gemma-4-31B-it, protocol: g1, arm: policies/vanilla_semi.py}
+      DA (tags): {model: gemma-4-31B-it, protocol: g1, arm: policies/da_v2_semi.py}
+      closed-book (tags): {model: gemma-4-31B-it, protocol: g1, arm: policies/notes_tags.py}
+      DA (tools): {model: gemma-4-31B-it, protocol: g1, arm: policies/da_v2_tools_nothink.py}
+      closed-book: {model: gemma-4-31B-it, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+      vanilla + SFT: {model: gemma31b-nothink-vanilla-sft, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book + SFT: {model: gemma31b-nothink-notes-sft, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+      vanilla + SFT + cost RL: {model: gemma31b-nothink-vanilla-rl-s150, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book + SFT + cost RL: {model: gemma31b-nothink-notes-rl-s150, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+  nothink-qwen3.5-4b:
+    reference: vanilla
+    rows:
+      vanilla: {model: Qwen3.5-4B, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book (tags): {model: Qwen3.5-4B, protocol: g1, arm: policies/notes_tags.py}
+      closed-book: {model: Qwen3.5-4B-eos, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+  nothink-qwen3.5-9b:
+    reference: vanilla
+    rows:
+      vanilla: {model: Qwen3.5-9B, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book (tags): {model: Qwen3.5-9B, protocol: g1, arm: policies/notes_tags.py}
+      closed-book: {model: Qwen3.5-9B-eos, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+  nothink-gemma-4-e4b:
+    reference: vanilla
+    rows:
+      vanilla: {model: gemma-4-E4B-it, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book (tags): {model: gemma-4-E4B-it, protocol: g1, arm: policies/notes_tags.py}
+      closed-book: {model: gemma-4-E4B-it, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
+  nothink-gemma-4-12b:
+    reference: vanilla
+    rows:
+      vanilla: {model: gemma-4-12B-it, protocol: g1, arm: policies/vanilla_semi.py}
+      closed-book (tags): {model: gemma-4-12B-it, protocol: g1, arm: policies/notes_tags.py}
+      closed-book: {model: gemma-4-12B-it, protocol: g1, arm: "policies/notes_tool_nothink.py#reason=0"}
